@@ -1,7 +1,58 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Renegade Racing - Stunt Racing Game</title>
+    <title>Renegade Racing - Multi-Level Adventure</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 50%, #FFD23F 100%);
+            font-family: 'Arial Black', sans-serif;
+            color: white;
+            overflow: hidden;
+        }
+        
+        #gameContainer {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 100vh;
+            max-height: 600px;
+            background: linear-gradient(to bottom, #87CEEB 0%, #98D8C8 50%, #7FFF00 100%);
+            border: 4px solid #1A1A2E;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+        
+        #gameCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+        }
+        
+        /* Start Screen */
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left:
+<applaa-write path="godot-web-export/index.html" description="Updated HTML preview with multi-level adventure features">
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Renegade Racing - Multi-Level Adventure</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
@@ -69,15 +120,12 @@
             animation: titlePulse 2s ease-in-out infinite;
         }
         
-        @key
-
-
-frames titlePulse {
+        @keyframes titlePulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
         }
         
-        #startButton {
+        .menuButton {
             padding: 20px 40px;
             font-size: 1.5rem;
             font-weight: bold;
@@ -91,12 +139,12 @@ frames titlePulse {
             margin: 10px;
         }
         
-        #startButton:hover {
+        .menuButton:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 0px #1A1A2E;
         }
         
-        #startButton:active {
+        .menuButton:active {
             transform: translateY(2px);
             box-shadow: 0 6px 0px #1A1A2E;
         }
@@ -107,6 +155,135 @@ frames titlePulse {
             font-size: 1.2rem;
             color: white;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Level Select Screen */
+        #levelSelectScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4A90E2 0%, #357ABD 100%);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            border-radius: 16px;
+        }
+        
+        #levelGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 20px;
+            max-width: 600px;
+        }
+        
+        .levelButton {
+            width: 150px;
+            height: 120px;
+            background: linear-gradient(135deg, #6BB6FF 0%, #4A90E2 100%);
+            border: 3px solid #1A1A2E;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .levelButton:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .levelButton.locked {
+            background: linear-gradient(135deg, #666 0%, #444 100%);
+            cursor: not-allowed;
+        }
+        
+        .levelButton.locked:hover {
+            transform: none;
+        }
+        
+        .levelName {
+            font-size: 1rem;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            margin-bottom: 5px;
+        }
+        
+        .levelDifficulty {
+            font-size: 0.8rem;
+            color: #FFD23F;
+            margin-bottom: 10px;
+        }
+        
+        .stars {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .star {
+            width: 20px;
+            height: 20px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23FFD700"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>') center/contain no-repeat;
+        }
+        
+        .star.empty {
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="%23666" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>') center/contain no-repeat;
+        }
+        
+        .lockIcon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #FFD23F;
+        }
+        
+        /* Adventure Screen */
+        #adventureScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            border-radius: 16px;
+        }
+        
+        .adventurePanel {
+            background: rgba(26, 26, 46, 0.9);
+            border: 3px solid #FFD23F;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .adventureTitle {
+            font-size: 1.5rem;
+            color: #FFD23F;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .adventureText {
+            font-size: 1rem;
+            color: white;
+            line-height: 1.5;
         }
         
         /* Game UI */
@@ -147,6 +324,13 @@ frames titlePulse {
             top: 100px;
             left: 20px;
             font-size: 1rem;
+        }
+        
+        #levelInfo {
+            top: 20px;
+            right: 20px;
+            font-size: 1rem;
+            text-align: right;
         }
         
         #speedBar {
@@ -262,6 +446,18 @@ frames titlePulse {
             color: white;
         }
         
+        .starsEarned {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .starsEarned .star {
+            width: 40px;
+            height: 40px;
+        }
+        
         /* Mobile Controls */
         #mobileControls {
             position: absolute;
@@ -305,9 +501,18 @@ frames titlePulse {
                 font-size: 2.5rem;
             }
             
-            #startButton {
+            .menuButton {
                 padding: 15px 30px;
                 font-size: 1.2rem;
+            }
+            
+            #levelGrid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .levelButton {
+                width: 120px;
+                height: 100px;
             }
             
             #mobileControls {
@@ -332,6 +537,10 @@ frames titlePulse {
             .uiElement {
                 font-size: 0.8rem;
             }
+            
+            #levelGrid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -342,7 +551,9 @@ frames titlePulse {
         <!-- Start Screen -->
         <div id="startScreen">
             <h1 id="gameTitle">🏁 RENEGADE RACING 🏁</h1>
-            <button id="startButton">START GAME</button>
+            <button class="menuButton" id="startButton">START GAME</button>
+            <button class="menuButton" id="levelSelectButton">SELECT LEVEL</button>
+            <button class="menuButton" id="adventureButton">ADVENTURE MODE</button>
             <div id="instructions">
                 <p>🎮 CONTROLS:</p>
                 <p>⬅️ ➡️ or A/D - Steer</p>
@@ -352,11 +563,52 @@ frames titlePulse {
             </div>
         </div>
         
+        <!-- Level Select Screen -->
+        <div id="levelSelectScreen">
+            <h2 style="font-size: 2.5rem; color: #FFD23F; margin-bottom: 20px;">SELECT LEVEL</h2>
+            <div id="levelGrid"></div>
+            <button class="menuButton" id="backFromLevelSelect">BACK</button>
+        </div>
+        
+        <!-- Adventure Screen -->
+        <div id="adventureScreen">
+            <h2 style="font-size: 2.5rem; color: #FFD23F; margin-bottom: 20px;">ADVENTURE MODE</h2>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center;">
+                <div class="adventurePanel">
+                    <div class="adventureTitle">📊 Stats</div>
+                    <div class="adventureText" id="adventureStats">
+                        Level: 1<br>
+                        XP: 0/100<br>
+                        Missions: 0/3<br>
+                        Achievements: 0/6
+                    </div>
+                </div>
+                <div class="adventurePanel">
+                    <div class="adventureTitle">🎯 Daily Missions</div>
+                    <div class="adventureText" id="dailyMissions">
+                        ○ Collect 50 coins (0/50)<br>
+                        ○ Complete 3 levels (0/3)<br>
+                        ○ Perform 10 stunts (0/10)
+                    </div>
+                </div>
+                <div class="adventurePanel">
+                    <div class="adventureTitle">🏆 Achievements</div>
+                    <div class="adventureText" id="achievements">
+                        ○ First Victory<br>
+                        ○ Coin Collector<br>
+                        ○ Stunt Master
+                    </div>
+                </div>
+            </div>
+            <button class="menuButton" id="backFromAdventure">BACK</button>
+        </div>
+        
         <!-- Game UI -->
         <div id="gameUI" style="display: none;">
             <div id="score">Score: 0</div>
             <div id="coins">Coins: 0</div>
             <div id="distance">Distance: 0m</div>
+            <div id="levelInfo">Level 1/5</div>
             <div id="speedBar">
                 <div class="progressFill" id="speedFill" style="width: 0%"></div>
             </div>
@@ -372,6 +624,7 @@ frames titlePulse {
                 <h2 style="font-size: 2rem; margin-bottom: 20px;">PAUSED</h2>
                 <button class="pauseButton" id="resumeButton">RESUME</button>
                 <button class="pauseButton" id="restartButton">RESTART</button>
+                <button class="pauseButton" id="levelSelectFromPause">LEVEL SELECT</button>
                 <button class="pauseButton" id="menuButton">MAIN MENU</button>
             </div>
         </div>
@@ -380,8 +633,11 @@ frames titlePulse {
         <div id="endScreen">
             <div class="endContent" id="endContent">
                 <h2 id="endTitle">VICTORY!</h2>
+                <div class="starsEarned" id="starsEarned"></div>
                 <div id="finalScore">Final Score: 0</div>
+                <button class="pauseButton" id="nextLevelButton">NEXT LEVEL</button>
                 <button class="pauseButton" id="playAgainButton">PLAY AGAIN</button>
+                <button class="pauseButton" id="levelSelectFromEnd">LEVEL SELECT</button>
                 <button class="pauseButton" id="mainMenuButton">MAIN MENU</button>
             </div>
         </div>
@@ -412,6 +668,8 @@ frames titlePulse {
         const gameState = {
             started: false,
             paused: false,
+            currentScreen: 'start',
+            currentLevel: 0,
             score: 0,
             coins: 0,
             distance: 0,
@@ -420,8 +678,32 @@ frames titlePulse {
             nitro: 100,
             nitroActive: false,
             gameOver: false,
-            victory: false
+            victory: false,
+            starsEarned: 0,
+            unlockedLevels: [true, false, false, false, false],
+            levelStars: [0, 0, 0, 0, 0],
+            adventureLevel: 1,
+            adventureXP: 0,
+            dailyMissions: [
+                {type: 'collect_coins', target: 50, progress: 0, completed: false},
+                {type: 'complete_level', target: 3, progress: 0, completed: false},
+                {type: 'perform_stunts', target: 10, progress: 0, completed: false}
+            ],
+            achievements: [
+                {id: 'first_win', name: 'First Victory', unlocked: false},
+                {id: 'coin_collector', name: 'Coin Collector', unlocked: false},
+                {id: 'stunt_master', name: 'Stunt Master', unlocked: false}
+            ]
         };
+        
+        // Level data
+        const levels = [
+            {name: 'Mountain Madness', difficulty: 'Easy', background: 'mountains', length: 2000, coins: 50},
+            {name: 'Desert Dash', difficulty: 'Medium', background: 'desert', length: 2500, coins: 75},
+            {name: 'Forest Fury', difficulty: 'Medium', background: 'forest', length: 2300, coins: 65},
+            {name: 'Snow Storm', difficulty: 'Hard', background: 'snow', length: 2800, coins: 90},
+            {name: 'City Rush', difficulty: 'Hard', background: 'city', length: 3000, coins: 100}
+        ];
         
         // Player vehicle
         const player = {
@@ -460,25 +742,37 @@ frames titlePulse {
         };
         
         // UI Elements
-        const startScreen = document.getElementById('startScreen');
-        const gameUI = document.getElementById('gameUI');
-        const pauseMenu = document.getElementById('pauseMenu');
-        const endScreen = document.getElementById('endScreen');
-        const mobileControlsDiv = document.getElementById('mobileControls');
+        const screens = {
+            start: document.getElementById('startScreen'),
+            levelSelect: document.getElementById('levelSelectScreen'),
+            adventure: document.getElementById('adventureScreen'),
+            game: document.getElementById('gameUI'),
+            pause: document.getElementById('pauseMenu'),
+            end: document.getElementById('endScreen')
+        };
         
         // Show mobile controls on touch devices
         if ('ontouchstart' in window) {
-            mobileControlsDiv.style.display = 'flex';
+            document.getElementById('mobileControls').style.display = 'flex';
         }
         
         // Event listeners
-        document.getElementById('startButton').addEventListener('click', startGame);
+        document.getElementById('startButton').addEventListener('click', () => startGame(0));
+        document.getElementById('levelSelectButton').addEventListener('click', showLevelSelect);
+        document.getElementById('adventureButton').addEventListener('click', showAdventure);
+        document.getElementById('backFromLevelSelect').addEventListener('click', showStartScreen);
+        document.getElementById('backFromAdventure').addEventListener('click', showStartScreen);
+        
         document.getElementById('pauseButton').addEventListener('click', togglePause);
         document.getElementById('resumeButton').addEventListener('click', resumeGame);
-        document.getElementById('restartButton').addEventListener('click', restartGame);
-        document.getElementById('menuButton').addEventListener('click', mainMenu);
-        document.getElementById('playAgainButton').addEventListener('click', restartGame);
-        document.getElementById('mainMenuButton').addEventListener('click', mainMenu);
+        document.getElementById('restartButton').addEventListener('click', () => restartGame(gameState.currentLevel));
+        document.getElementById('levelSelectFromPause').addEventListener('click', showLevelSelect);
+        document.getElementById('menuButton').addEventListener('click', showStartScreen);
+        
+        document.getElementById('nextLevelButton').addEventListener('click', nextLevel);
+        document.getElementById('playAgainButton').addEventListener('click', () => restartGame(gameState.currentLevel));
+        document.getElementById('levelSelectFromEnd').addEventListener('click', showLevelSelect);
+        document.getElementById('mainMenuButton').addEventListener('click', showStartScreen);
         
         // Mobile controls
         document.getElementById('leftButton').addEventListener('touchstart', () => mobileControls.left = true);
@@ -500,8 +794,92 @@ frames titlePulse {
             keys[e.key.toLowerCase()] = false;
         });
         
-        function startGame() {
-            gameState.started = true;
+        function showScreen(screenName) {
+            Object.keys(screens).forEach(key => {
+                screens[key].style.display = key === screenName ? 'flex' : 'none';
+            });
+            gameState.currentScreen = screenName;
+        }
+        
+        function showStartScreen() {
+            showScreen('start');
+        }
+        
+        function showLevelSelect() {
+            showScreen('levelSelect');
+            createLevelButtons();
+        }
+        
+        function showAdventure() {
+            showScreen('adventure');
+            updateAdventureDisplay();
+        }
+        
+        function createLevelButtons() {
+            const levelGrid = document.getElementById('levelGrid');
+            levelGrid.innerHTML = '';
+            
+            levels.forEach((level, index) => {
+                const button = document.createElement('div');
+                button.className = 'levelButton' + (gameState.unlockedLevels[index] ? '' : ' locked');
+                
+                const levelName = document.createElement('div');
+                levelName.className = 'levelName';
+                levelName.textContent = level.name;
+                
+                const difficulty = document.createElement('div');
+                difficulty.className = 'levelDifficulty';
+                difficulty.textContent = level.difficulty;
+                
+                const stars = document.createElement('div');
+                stars.className = 'stars';
+                for (let i = 0; i < 3; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star' + (i < gameState.levelStars[index] ? '' : ' empty');
+                    stars.appendChild(star);
+                }
+                
+                button.appendChild(levelName);
+                button.appendChild(difficulty);
+                button.appendChild(stars);
+                
+                if (!gameState.unlockedLevels[index]) {
+                    const lock = document.createElement('div');
+                    lock.className = 'lockIcon';
+                    lock.textContent = '🔒';
+                    button.appendChild(lock);
+                } else {
+                    button.addEventListener('click', () => startGame(index));
+                }
+                
+                levelGrid.appendChild(button);
+            });
+        }
+        
+        function updateAdventureDisplay() {
+            const stats = document.getElementById('adventureStats');
+            stats.innerHTML = `
+                Level: ${gameState.adventureLevel}<br>
+                XP: ${gameState.adventureXP}/${gameState.adventureLevel * 100}<br>
+                Missions: ${gameState.dailyMissions.filter(m => m.completed).length}/3<br>
+                Achievements: ${gameState.achievements.filter(a => a.unlocked).length}/3
+            `;
+            
+            const missions = document.getElementById('dailyMissions');
+            missions.innerHTML = gameState.dailyMissions.map(mission => {
+                const status = mission.completed ? '✓' : '○';
+                return `${status} ${mission.description.replace('%d', mission.target)} (${mission.progress}/${mission.target})`;
+            }).join('<br>');
+            
+            const achievements = document.getElementById('achievements');
+            achievements.innerHTML = gameState.achievements.map(achievement => {
+                const status = achievement.unlocked ? '✓' : '○';
+                return `${status} ${achievement.name}`;
+            }).join('<br>');
+        }
+        
+        function startGame(levelIndex) {
+            gameState.currentLevel = levelIndex;
             gameState.score = 0;
             gameState.coins = 0;
             gameState.distance = 0;
@@ -509,8 +887,7 @@ frames titlePulse {
             gameState.gameOver = false;
             gameState.victory = false;
             
-            startScreen.style.display = 'none';
-            gameUI.style.display = 'block';
+            showScreen('game');
             
             initializeGame();
             gameLoop();
@@ -526,8 +903,8 @@ frames titlePulse {
             player.grounded = false;
             player.trail = [];
             
-            // Generate track
-            generateTrack();
+            // Generate track based on current level
+            generateTrack(levels[gameState.currentLevel]);
             
             // Spawn coins
             spawnCoins();
@@ -539,16 +916,36 @@ frames titlePulse {
             spawnPowerups();
         }
         
-        function generateTrack() {
+        function generateTrack(levelData) {
             track.segments = [];
             track.groundY = canvas.height - 100;
             
-            // Generate varied terrain
-            for (let x = 0; x < 5000; x += 50) {
-                const height = track.groundY + Math.sin(x * 0.01) * 50 + Math.sin(x * 0.02) * 30;
+            // Generate varied terrain based on level
+            for (let x = 0; x < levelData.length; x += 50) {
+                let heightVariation = 0;
+                
+                switch(levelData.background) {
+                    case 'mountains':
+                        heightVariation = Math.sin(x * 0.05) * 4 + Math.sin(x * 0.1) * 2;
+                        break;
+                    case 'desert':
+                        heightVariation = Math.sin(x * 0.03) * 2;
+                        break;
+                    case 'forest':
+                        heightVariation = Math.sin(x * 0.04) * 3 + Math.cos(x * 0.08) * 1;
+                        break;
+                    case 'snow':
+                        heightVariation = Math.sin(x * 0.06) * 5;
+                        break;
+                    case 'city':
+                        heightVariation = Math.sin(x * 0.02) * 1;
+                        break;
+                }
+                
+                const height = 8 + heightVariation;
                 track.segments.push({
                     x: x,
-                    y: height,
+                    y: track.groundY + height * 10,
                     type: Math.random() > 0.8 ? 'ramp' : 'ground'
                 });
             }
@@ -556,9 +953,10 @@ frames titlePulse {
         
         function spawnCoins() {
             coins.length = 0;
-            for (let i = 0; i < 100; i++) {
+            const level = levels[gameState.currentLevel];
+            for (let i = 0; i < level.coins; i++) {
                 coins.push({
-                    x: Math.random() * 4000 + 500,
+                    x: Math.random() * level.length + 500,
                     y: Math.random() * 200 + 100,
                     radius: 15,
                     collected: false,
@@ -569,9 +967,12 @@ frames titlePulse {
         
         function spawnObstacles() {
             obstacles.length = 0;
-            for (let i = 0; i < 50; i++) {
+            const level = levels[gameState.currentLevel];
+            const obstacleCount = level.difficulty === 'Easy' ? 30 : level.difficulty === 'Medium' ? 40 : 50;
+            
+            for (let i = 0; i < obstacleCount; i++) {
                 obstacles.push({
-                    x: Math.random() * 4000 + 500,
+                    x: Math.random() * level.length + 500,
                     y: Math.random() * 200 + 100,
                     width: 40,
                     height: 40,
@@ -586,7 +987,7 @@ frames titlePulse {
             const types = ['nitro', 'shield', 'magnet', 'double', 'jump'];
             for (let i = 0; i < 20; i++) {
                 powerups.push({
-                    x: Math.random() * 4000 + 500,
+                    x: Math.random() * levels[gameState.currentLevel].length + 500,
                     y: Math.random() * 200 + 100,
                     type: types[Math.floor(Math.random() * types.length)],
                     radius: 20,
@@ -698,7 +1099,7 @@ frames titlePulse {
             // Update trail life
             player.trail.forEach(t => t.life -= 0.05);
             player.trail = player.trail.filter(t => t.life > 0);
-            
+
             // Ground collision
             const groundY = getGroundHeight(player.x);
             if (player.y > groundY - player.height / 2) {
@@ -737,6 +1138,7 @@ frames titlePulse {
                         gameState.coins++;
                         gameState.score += 10;
                         createCollectParticles(coin.x, coin.y, '#FFD23F');
+                        updateMissionProgress('collect_coins', 1);
                     }
                 }
             });
@@ -764,6 +1166,32 @@ frames titlePulse {
                     }
                 }
             });
+        }
+        
+        function updateMissionProgress(missionType, amount) {
+            gameState.dailyMissions.forEach(mission => {
+                if (!mission.completed && mission.type === missionType) {
+                    mission.progress += amount;
+                    if (mission.progress >= mission.target) {
+                        mission.completed = true;
+                        gameState.adventureXP += 50;
+                        checkLevelUp();
+                    }
+                }
+            });
+        }
+        
+        function checkLevelUp() {
+            const xpNeeded = gameState.adventureLevel * 100;
+            if (gameState.adventureXP >= xpNeeded) {
+                gameState.adventureLevel++;
+                gameState.adventureXP -= xpNeeded;
+                
+                // Unlock next level
+                if (gameState.currentLevel < 4) {
+                    gameState.unlockedLevels[gameState.currentLevel + 1] = true;
+                }
+            }
         }
         
         function applyPowerup(type) {
@@ -850,6 +1278,7 @@ frames titlePulse {
             document.getElementById('score').textContent = `Score: ${Math.floor(gameState.score)}`;
             document.getElementById('coins').textContent = `Coins: ${gameState.coins}`;
             document.getElementById('distance').textContent = `Distance: ${Math.floor(gameState.distance)}m`;
+            document.getElementById('levelInfo').textContent = `Level ${gameState.currentLevel + 1}/5`;
             
             const speedPercent = (Math.abs(player.velocityX) / gameState.maxSpeed) * 100;
             document.getElementById('speedFill').style.width = `${speedPercent}%`;
@@ -858,11 +1287,12 @@ frames titlePulse {
         }
         
         function checkGameEnd() {
+            const levelLength = levels[gameState.currentLevel].length;
+            
             // Victory condition
-            if (gameState.distance > 2000) {
+            if (gameState.distance > levelLength) {
                 gameState.victory = true;
-
-
+                calculateStars();
                 showEndScreen(true);
             }
             
@@ -873,11 +1303,44 @@ frames titlePulse {
             }
         }
         
+        function calculateStars() {
+            const level = levels[gameState.currentLevel];
+            gameState.starsEarned = 1; // Always get at least 1 star for completing
+            
+            // Star for score
+            if (gameState.score >= level.coins * 20) {
+                gameState.starsEarned++;
+            }
+            
+            // Star for coins
+            if (gameState.coins >= level.coins * 0.8) {
+                gameState.starsEarned++;
+            }
+            
+            // Save stars
+            gameState.levelStars[gameState.currentLevel] = gameState.starsEarned;
+            
+            // Update missions
+            updateMissionProgress('complete_level', 1);
+            
+            // Check achievements
+            if (gameState.currentLevel === 0 && !gameState.achievements[0].unlocked) {
+                gameState.achievements[0].unlocked = true;
+                gameState.adventureXP += 50;
+            }
+            
+            if (gameState.coins >= 500 && !gameState.achievements[1].unlocked) {
+                gameState.achievements[1].unlocked = true;
+                gameState.adventureXP += 100;
+            }
+        }
+        
         function showEndScreen(victory) {
             const endScreen = document.getElementById('endScreen');
             const endContent = document.getElementById('endContent');
             const endTitle = document.getElementById('endTitle');
             const finalScore = document.getElementById('finalScore');
+            const starsEarned = document.getElementById('starsEarned');
             
             endScreen.style.display = 'flex';
             
@@ -885,42 +1348,70 @@ frames titlePulse {
                 endTitle.textContent = '🏆 VICTORY! 🏆';
                 endContent.className = 'endContent';
                 gameState.score += 500; // Victory bonus
+                
+                // Show stars earned
+                starsEarned.innerHTML = '';
+                for (let i = 0; i < 3; i++) {
+                    const star = document.createElement('div');
+                    star.className = 'star' + (i < gameState.starsEarned ? '' : ' empty');
+                    starsEarned.appendChild(star);
+                }
             } else {
                 endTitle.textContent = '💥 CRASHED! 💥';
                 endContent.className = 'endContent defeat';
+                starsEarned.innerHTML = '';
             }
             
             finalScore.textContent = `Final Score: ${Math.floor(gameState.score)}`;
+            
+            // Show/hide next level button
+            document.getElementById('nextLevelButton').style.display = 
+                victory && gameState.currentLevel < 4 ? 'block' : 'none';
         }
         
         function togglePause() {
             gameState.paused = !gameState.paused;
-            pauseMenu.style.display = gameState.paused ? 'flex' : 'none';
+            document.getElementById('pauseMenu').style.display = gameState.paused ? 'flex' : 'none';
         }
         
         function resumeGame() {
             gameState.paused = false;
-            pauseMenu.style.display = 'none';
+            document.getElementById('pauseMenu').style.display = 'none';
         }
         
-        function restartGame() {
-            endScreen.style.display = 'none';
-            pauseMenu.style.display = 'none';
-            startGame();
+        function restartGame(levelIndex) {
+            document.getElementById('endScreen').style.display = 'none';
+            document.getElementById('pauseMenu').style.display = 'none';
+            startGame(levelIndex);
         }
         
-        function mainMenu() {
-            gameState.started = false;
-            gameState.paused = false;
-            startScreen.style.display = 'flex';
-            gameUI.style.display = 'none';
-            pauseMenu.style.display = 'none';
-            endScreen.style.display = 'none';
+        function nextLevel() {
+            if (gameState.currentLevel < 4) {
+                startGame(gameState.currentLevel + 1);
+            }
         }
         
         function render() {
             // Clear canvas
-            ctx.fillStyle = '#87CEEB';
+            const level = levels[gameState.currentLevel];
+            let skyColor = '#87CEEB';
+            
+            switch(level.background) {
+                case 'desert':
+                    skyColor = '#F4E4C1';
+                    break;
+                case 'forest':
+                    skyColor = '#90EE90';
+                    break;
+                case 'snow':
+                    skyColor = '#E0F6FF';
+                    break;
+                case 'city':
+                    skyColor = '#B0C4DE';
+                    break;
+            }
+            
+            ctx.fillStyle = skyColor;
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             
             if (!gameState.started) return;
@@ -965,6 +1456,8 @@ frames titlePulse {
         }
         
         function drawBackground() {
+            const level = levels[gameState.currentLevel];
+            
             // Draw clouds
             ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
             for (let i = 0; i < 10; i++) {
@@ -973,7 +1466,27 @@ frames titlePulse {
                 drawCloud(x, y);
             }
             
-            // Draw mountains
+            // Draw background elements based on level
+            switch(level.background) {
+                case 'mountains':
+                    drawMountains();
+                    break;
+                case 'desert':
+                    drawDesert();
+                    break;
+                case 'forest':
+                    drawForest();
+                    break;
+                case 'snow':
+                    drawSnow();
+                    break;
+                case 'city':
+                    drawCity();
+                    break;
+            }
+        }
+        
+        function drawMountains() {
             ctx.fillStyle = '#8B7355';
             ctx.beginPath();
             ctx.moveTo(-track.cameraX * 0.5, canvas.height);
@@ -986,6 +1499,77 @@ frames titlePulse {
             ctx.fill();
         }
         
+        function drawDesert() {
+            ctx.fillStyle = '#DEB887';
+            ctx.fillRect(-track.cameraX * 0.5, canvas.height - 150, canvas.width + 1000, 150);
+            
+            // Draw cacti
+            ctx.fillStyle = '#228B22';
+            for (let i = 0; i < 5; i++) {
+                const x = (i * 400 - track.cameraX * 0.7) % (canvas.width + 200);
+                ctx.fillRect(x, canvas.height - 120, 20, 60);
+                ctx.fillRect(x - 10, canvas.height - 140, 40, 20);
+            }
+        }
+        
+        function drawForest() {
+            ctx.fillStyle = '#228B22';
+            for (let i = 0; i < 8; i++) {
+                const x = (i * 250 - track.cameraX * 0.6) % (canvas.width + 200);
+                const y = canvas.height - 180 + Math.sin(i) * 20;
+                drawTree(x, y);
+            }
+        }
+        
+        function drawTree(x, y) {
+            // Tree trunk
+            ctx.fillStyle = '#8B4513';
+            ctx.fillRect(x - 10, y, 20, 60);
+            
+            // Tree leaves
+            ctx.fillStyle = '#228B22';
+            ctx.beginPath();
+            ctx.arc(x, y - 20, 30, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x - 15, y - 10, 25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(x + 15, y - 10, 25, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        
+        function drawSnow() {
+            ctx.fillStyle = '#FFFFFF';
+            for (let i = 0; i < 20; i++) {
+                const x = (i * 100 - track.cameraX * 0.4) % (canvas.width + 100);
+                const y = Math.sin(i + Date.now() * 0.001) * 50 + 100;
+                ctx.beginPath();
+                ctx.arc(x, y, 3, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+        
+        function drawCity() {
+            ctx.fillStyle = '#696969';
+            for (let i = 0; i < 10; i++) {
+                const x = (i * 200 - track.cameraX * 0.5) % (canvas.width + 400);
+                const height = 100 + Math.sin(i) * 50;
+                ctx.fillRect(x, canvas.height - height, 80, height);
+                
+                // Windows
+                ctx.fillStyle = '#FFFF00';
+                for (let j = 0; j < 3; j++) {
+                    for (let k = 0; k < 2; k++) {
+                        if (Math.random() > 0.3) {
+                            ctx.fillRect(x + 10 + k * 30, canvas.height - height + 20 + j * 30, 15, 15);
+                        }
+                    }
+                }
+                ctx.fillStyle = '#696969';
+            }
+        }
+        
         function drawCloud(x, y) {
             ctx.beginPath();
             ctx.arc(x, y, 25, 0, Math.PI * 2);
@@ -995,12 +1579,30 @@ frames titlePulse {
         }
         
         function drawTrack() {
+            const level = levels[gameState.currentLevel];
+            let groundColor = '#7FFF00';
+            
+            switch(level.background) {
+                case 'desert':
+                    groundColor = '#F4A460';
+                    break;
+                case 'forest':
+                    groundColor = '#8FBC8F';
+                    break;
+                case 'snow':
+                    groundColor = '#FFFFFF';
+                    break;
+                case 'city':
+                    groundColor = '#708090';
+                    break;
+            }
+            
             // Draw ground
-            ctx.fillStyle = '#7FFF00';
+            ctx.fillStyle = groundColor;
             ctx.fillRect(-track.cameraX, track.groundY, canvas.width + 2000, canvas.height);
             
             // Draw track details
-            ctx.strokeStyle = '#6B8E23';
+            ctx.strokeStyle = level.background === 'snow' ? '#B0C4DE' : '#6B8E23';
             ctx.lineWidth = 3;
             ctx.beginPath();
             for (let i = 0; i < track.segments.length - 1; i++) {
@@ -1263,14 +1865,16 @@ frames titlePulse {
             const deltaTime = (currentTime - lastTime) / 1000;
             lastTime = currentTime;
             
-            update(deltaTime);
-            render();
+            if (gameState.currentScreen === 'game') {
+                update(deltaTime);
+                render();
+            }
             
             requestAnimationFrame(gameLoop);
         }
         
         // Initialize
-        console.log('🏁 Renegade Racing loaded successfully!');
+        console.log('🏁 Renegade Racing - Multi-Level Adventure loaded successfully!');
     </script>
 </body>
 </html>
