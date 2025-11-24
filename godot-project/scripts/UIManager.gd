@@ -1,159 +1,106 @@
 extends CanvasLayer
 
-signal start_button_pressed
-signal pause_button_pressed
-signal resume_button_pressed
-signal restart_button_pressed
-signal vehicle_selected(vehicle_name: String)
+@onready var score_label: Label = $GameUI/ScoreLabel
+@onready var coins_label: Label = $GameUI/CoinsLabel
+@onready var distance_label: Label = $GameUI/DistanceLabel
+@onready var speed_bar: ProgressBar = $GameUI/SpeedBar
+@onready var nitro_bar: ProgressBar = $GameUI/NitroBar
+@onready var pause_button: Button = $GameUI/PauseButton
+@onready var start_screen: Control = $StartScreen
+@onready var level_select: Control = $LevelSelect
+@onready var garage: Control = $Garage
+@onready var pause_menu: Control = $PauseMenu
+@onready var game_over_screen: Control = $GameOverScreen
+@onready var victory_screen: Control = $VictoryScreen
 
-@onready var start_screen = $StartScreen
-@onready var level_select_screen = $LevelSelectScreen
-@onready var garage_screen = $GarageScreen
-@onready var settings_screen = $SettingsScreen
-@onready var game_hud = $GameHUD
-@onready var pause_menu = $PauseMenu
-@onready var game_over_screen = $GameOverScreen
-@onready var level_complete_screen = $LevelCompleteScreen
-
-@onready var score_label = $GameHUD/ScoreLabel
-@onready var coin_label = $GameHUD/CoinLabel
-@onready var speed_bar = $GameHUD/SpeedBar
-@onready var nitro_bar = $GameHUD/NitroBar
-@onready var distance_label = $GameHUD/DistanceLabel
-@onready var pause_button = $GameHUD/PauseButton
+var floating_text_scene: PackedScene
 
 func _ready():
-	# Connect button signals
-	connect_ui_signals()
+	# Connect signals
+	GameManager.score_changed.connect(_on_score_changed)
+	GameManager.coins_changed.connect(_on_coins_changed)
+	GameManager.distance_changed.connect(_on_distance_changed)
 	
-	# Show start screen initially
+	# Connect button signals
+	pause_button.pressed.connect(GameManager.pause_game)
+	
+	# Hide all screens initially
+	hide_all_screens()
 	show_start_screen()
 
-func connect_ui_signals():
-	# Start screen
-	if start_screen:
-		start_screen.start_button.pressed.connect(_on_start_button_pressed)
-		start_screen.level_select_button.pressed.connect(_on_level_select_button_pressed)
-		start_screen.garage_button.pressed.connect(_on_garage_button_pressed)
-		start_screen.settings_button.pressed.connect(_on_settings_button_pressed)
-	
-	# Pause menu
-	if pause_menu:
-		pause_menu.resume_button.pressed.connect(_on_resume_button_pressed)
-		pause_menu.restart_button.pressed.connect(_on_restart_button_pressed)
-		pause_menu.main_menu_button.pressed.connect(_on_main_menu_button_pressed)
-	
-	# Game HUD
-	if pause_button:
-		pause_button.pressed.connect(_on_pause_button_pressed)
+func hide_all_screens():
+	start_screen.visible = false
+	level_select.visible = false
+	garage.visible = false
+	pause_menu.visible = false
+	game_over_screen.visible = false
+	victory_screen.visible = false
+	$GameUI.visible = false
 
 func show_start_screen():
 	hide_all_screens()
-	if start_screen:
-		start_screen.visible = true
+	start_screen.visible = true
 
 func show_level_select():
 	hide_all_screens()
-	if level_select_screen:
-		level_select_screen.visible = true
-		level_select_screen.populate_levels()
+	level_select.visible = true
 
 func show_garage():
 	hide_all_screens()
-	if garage_screen:
-		garage_screen.visible = true
-		garage_screen.populate_vehicles()
-
-func show_settings():
-	hide_all_screens()
-	if settings_screen:
-		settings_screen.visible = true
+	garage.visible = true
 
 func show_game_ui():
 	hide_all_screens()
-	if game_hud:
-		game_hud.visible = true
+	$GameUI.visible = true
 
 func show_pause_menu():
-	if pause_menu:
-		pause_menu.visible = true
+	pause_menu.visible = true
 
 func hide_pause_menu():
-	if pause_menu:
-		pause_menu.visible = false
+	pause_menu.visible = false
 
-func show_game_over_screen():
+func show_game_over():
 	hide_all_screens()
-	if game_over_screen:
-		game_over_screen.visible = true
-		game_over_screen.update_stats()
+	game_over_screen.visible = true
 
-func show_level_complete_screen(score: int):
+func show_victory():
 	hide_all_screens()
-	if level_complete_screen:
-		level_complete_screen.visible = true
-		level_complete_screen.update_score(score)
+	victory_screen.visible = true
 
-func hide_all_screens():
-	if start_screen:
-		start_screen.visible = false
-	if level_select_screen:
-		level_select_screen.visible = false
-	if garage_screen:
-		garage_screen.visible = false
-	if settings_screen:
-		settings_screen.visible = false
-	if game_hud:
-		game_hud.visible = false
-	if pause_menu:
-		pause_menu.visible = false
-	if game_over_screen:
-		game_over_screen.visible = false
-	if level_complete_screen:
-		level_complete_screen.visible = false
+func _on_score_changed(new_score: int):
+	score_label.text = "Score: " + str(new_score)
 
-func update_score(new_score: int):
-	if score_label:
-		score_label.text = "Score: %d" % new_score
+func _on_coins_changed(new_coins: int):
+	coins_label.text = "Coins: " + str(new_coins)
 
-func update_coin_count(new_coins: int):
-	if coin_label:
-		coin_label.text = "Coins: %d" % new_coins
+func _on_distance_changed(new_distance: float):
+	distance_label.text = "Distance: " + str(int(new_distance)) + "m"
 
 func update_speed_bar(speed: float, max_speed: float):
-	if speed_bar:
-		var percentage = speed / max_speed
-		speed_bar.value = percentage
+	speed_bar.value = (speed / max_speed) * 100
 
-func update_nitro_bar(nitro_amount: float):
-	if nitro_bar:
-		nitro_bar.value = nitro_amount / 100.0
+func update_nitro_bar(duration: float, max_duration: float):
+	nitro_bar.value = (duration / max_duration) * 100
 
-func update_distance(distance: float):
-	if distance_label:
-		distance_label.text = "Distance: %dm" % int(distance)
+func show_floating_text(text: String, position: Vector2):
+	var floating_text = Label.new()
+	floating_text.text = text
+	floating_text.position = position
+	floating_text.add_theme_font_size_override("font_size", 24)
+	floating_text.add_theme_color_override("font_color", Color.YELLOW)
+	add_child(floating_text)
+	
+	# Animate floating up
+	var tween = create_tween()
+	tween.tween_property(floating_text, "position:y", position.y - 50, 1.0)
+	tween.tween_property(floating_text, "modulate:a", 0.0, 1.0)
+	tween.tween_callback(floating_text.queue_free)
 
-# Signal handlers
-func _on_start_button_pressed():
-	start_button_pressed.emit()
-
-func _on_level_select_button_pressed():
-	show_level_select()
-
-func _on_garage_button_pressed():
-	show_garage()
-
-func _on_settings_button_pressed():
-	show_settings()
-
-func _on_pause_button_pressed():
-	pause_button_pressed.emit()
-
-func _on_resume_button_pressed():
-	resume_button_pressed.emit()
-
-func _on_restart_button_pressed():
-	restart_button_pressed.emit()
-
-func _on_main_menu_button_pressed():
-	show_start_screen()
+func screen_shake():
+	# Camera shake effect
+	var camera = get_viewport().get_camera_2d()
+	if camera:
+		var tween = create_tween()
+		tween.set_loops(3)
+		tween.tween_property(camera, "offset:x", 10, 0.1)
+		tween.tween_property(camera, "offset:x", -10, 0.1)

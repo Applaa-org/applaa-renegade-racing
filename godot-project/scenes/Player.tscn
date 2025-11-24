@@ -1,0 +1,38 @@
+[gd_scene load_steps=4 format=3 uid="uid://player_vehicle_scene"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_player"]
+[ext_resource type="Texture2D" uid="uid://fire_car_texture" path="res://assets/vehicles/fire_car.png" id="2_fire_car"]
+
+[sub_resource type="RectangleShape2D" id="collision_shape"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_player")
+position = Vector2(400, 300)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_fire_car")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("collision_shape")
+
+[node name="Wheels" type="Node2D" parent="."]
+
+[node name="FrontWheel" type="Sprite2D" parent="Wheels"]
+position = Vector2(15, 25)
+texture = preload("res://assets/vehicles/wheel.png")
+
+[node name="RearWheel" type="Sprite2D" parent="Wheels"]
+position = Vector2(-15, 25)
+texture = preload("res://assets/vehicles/wheel.png")
+
+[node name="NitroParticles" type="GPUParticles2D" parent="."]
+position = Vector2(-20, 0)
+emitting = false
+amount = 50
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial")
+
+[node name="ShieldEffect" type="Sprite2D" parent="."]
+visible = false
+texture = preload("res://assets/effects/shield.png")
+modulate = Color(0.5, 0.8, 1.0, 0.5)

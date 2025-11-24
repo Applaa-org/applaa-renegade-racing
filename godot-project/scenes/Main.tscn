@@ -1,0 +1,136 @@
+[gd_scene load_steps=5 format=3 uid="uid://main_scene"]
+
+[ext_resource type="Script" path="res://scripts/GameManager.gd" id="1_game_manager"]
+[ext_resource type="Script" path="res://scripts/UIManager.gd" id="2_ui_manager"]
+[ext_resource type="PackedScene" uid="uid://player_vehicle_scene" path="res://scenes/Player.tscn" id="3_player"]
+[ext_resource type="Script" path="res://scripts/LevelManager.gd" id="4_level_manager"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_game_manager")
+
+[node name="UIManager" type="CanvasLayer" parent="."]
+script = ExtResource("2_ui_manager")
+
+[node name="GameUI" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="ScoreLabel" type="Label" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(20, 20)
+text = "Score: 0"
+theme_override_font_sizes = {"font_size": 24}
+
+[node name="CoinsLabel" type="Label" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(20, 50)
+text = "Coins: 0"
+theme_override_font_sizes = {"font_size": 20}
+
+[node name="DistanceLabel" type="Label" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(20, 80)
+text = "Distance: 0m"
+theme_override_font_sizes = {"font_size": 18}
+
+[node name="SpeedBar" type="ProgressBar" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(20, 120)
+size = Vector2(200, 20)
+max_value = 100.0
+value = 0.0
+
+[node name="NitroBar" type="ProgressBar" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(20, 150)
+size = Vector2(200, 20)
+max_value = 100.0
+value = 0.0
+modulate = Color(1, 0.5, 0, 1)
+
+[node name="PauseButton" type="Button" parent="UIManager/GameUI"]
+layout_mode = 0
+position = Vector2(720, 20)
+size = Vector2(60, 40)
+text = "||"
+
+[node name="StartScreen" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Title" type="Label" parent="UIManager/StartScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = -100.0
+text = "RENEGADE RACING"
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_font_sizes = {"font_size": 48}
+
+[node name="StartButton" type="Button" parent="UIManager/StartScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -50.0
+offset_right = 100.0
+offset_bottom = 0.0
+text = "START GAME"
+
+[node name="LevelSelect" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Garage" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="PauseMenu" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="GameOverScreen" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="VictoryScreen" type="Control" parent="UIManager"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+visible = false
+
+[node name="Gameplay" type="Node2D" parent="."]
+script = ExtResource("4_level_manager")
+
+[node name="Player" parent="Gameplay" instance=ExtResource("3_player")]
+position = Vector2(400, 300)
+
+[node name="Camera2D" type="Camera2D" parent="Gameplay"]
+position = Vector2(400, 300)
