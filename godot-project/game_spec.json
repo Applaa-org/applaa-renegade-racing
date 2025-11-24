@@ -1,0 +1,195 @@
+{
+  "game": {
+    "name": "Renegade Racing",
+    "type": "2D",
+    "description": "A high-energy stunt racing game with cartoon vehicles and dynamic tracks",
+    "genre": "racing",
+    "version": "1.0.0"
+  },
+  "settings": {
+    "window": {
+      "width": 800,
+      "height": 600
+    },
+    "physics": {
+      "gravity": 980,
+      "speed_scale": 1.0
+    }
+  },
+  "player": {
+    "vehicles": [
+      {
+        "name": "Fire Blazer",
+        "type": "car",
+        "speed": 8,
+        "acceleration": 1.2,
+        "nitro_power": 1.5,
+        "theme": "fire"
+      },
+      {
+        "name": "Police Pursuit",
+        "type": "car",
+        "speed": 7,
+        "acceleration": 1.3,
+        "nitro_power": 1.3,
+        "theme": "police"
+      },
+      {
+        "name": "Dragon Fury",
+        "type": "monster_truck",
+        "speed": 6,
+        "acceleration": 1.0,
+        "nitro_power": 2.0,
+        "theme": "dragon"
+      },
+      {
+        "name": "Tech Racer",
+        "type": "car",
+        "speed": 9,
+        "acceleration": 1.4,
+        "nitro_power": 1.4,
+        "theme": "tech"
+      },
+      {
+        "name": "Neon Speeder",
+        "type": "bike",
+        "speed": 10,
+        "acceleration": 1.5,
+        "nitro_power": 1.6,
+        "theme": "neon"
+      }
+    ],
+    "default_vehicle": "Fire Blazer"
+  },
+  "tracks": [
+    {
+      "name": "Mountain Madness",
+      "background": "mountains",
+      "difficulty": "easy",
+      "length": 2000,
+      "coins": 50,
+      "obstacles": ["crates", "barrels"]
+    },
+    {
+      "name": "Desert Dash",
+      "background": "desert",
+      "difficulty": "medium",
+      "length": 2500,
+      "coins": 75,
+      "obstacles": ["crates", "spikes", "barrels"]
+    },
+    {
+      "name": "Forest Fury",
+      "background": "forest",
+      "difficulty": "medium",
+      "length": 2300,
+      "coins": 65,
+      "obstacles": ["crates", "rolling_barrels"]
+    },
+    {
+      "name": "Snow Storm",
+      "background": "snow",
+      "difficulty": "hard",
+      "length": 2800,
+      "coins": 90,
+      "obstacles": ["crates", "spikes", "ice_blocks"]
+    },
+    {
+      "name": "City Rush",
+      "background": "city",
+      "difficulty": "hard",
+      "length": 3000,
+      "coins": 100,
+      "obstacles": ["crates", "barrels", "construction"]
+    }
+  ],
+  "powerups": [
+    {
+      "name": "Nitro Boost",
+      "effect": "speed_multiplier",
+      "duration": 3,
+      "value": 2.0
+    },
+    {
+      "name": "Shield",
+      "effect": "invincibility",
+      "duration": 5,
+      "value": 1
+    },
+    {
+      "name": "Magnet",
+      "effect": "coin_attraction",
+      "duration": 10,
+      "value": 200
+    },
+    {
+      "name": "Double Coins",
+      "effect": "coin_multiplier",
+      "duration": 15,
+      "value": 2
+    },
+    {
+      "name": "Super Jump",
+      "effect": "jump_multiplier",
+      "duration": 5,
+      "value": 1.5
+    },
+    {
+      "name": "Slow Motion",
+      "effect": "time_scale",
+      "duration": 4,
+      "value": 0.5
+    }
+  ],
+  "ui": {
+    "theme": "cartoon_arcade",
+    "colors": {
+      "primary": "#FF6B35",
+      "secondary": "#F7931E",
+      "accent": "#FFD23F",
+      "background": "#1A1A2E",
+      "ui_bg": "#16213E"
+    },
+    "elements": [
+      "speed_bar",
+      "nitro_bar",
+      "coin_counter",
+      "distance_meter",
+      "pause_button"
+    ]
+  },
+  "gameplay": {
+    "scoring": {
+      "coin_value": 10,
+      "distance_multiplier": 0.1,
+      "stunt_bonus": 50,
+      "perfect_landing": 25
+    },
+    "controls": {
+      "keyboard": {
+        "left": "KEY_LEFT",
+        "right": "KEY_RIGHT",
+        "nitro": "KEY_SPACE",
+        "brake": "KEY_DOWN"
+      },
+      "mobile": {
+        "buttons": ["left", "right", "nitro", "brake"]
+      }
+    },
+    "physics": {
+      "gravity": 980,
+      "friction": 0.9,
+      "bounce": 0.3,
+      "max_speed": 15,
+      "acceleration": 0.5
+    }
+  },
+  "features": {
+    "daily_missions": true,
+    "vehicle_upgrades": true,
+    "level_progression": true,
+    "particle_effects": true,
+    "sound_effects": true,
+    "achievements": true
+  }
+}
