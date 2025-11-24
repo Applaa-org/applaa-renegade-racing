@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Renegade Racing - Stunt Racing Game</title>
+    <title>Renegade Racing - Multi-Level Adventure Racing</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
@@ -60,7 +60,7 @@
         }
         
         #gameTitle {
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: 900;
             text-align: center;
             color: #FFD23F;
@@ -69,17 +69,14 @@
             animation: titlePulse 2s ease-in-out infinite;
         }
         
-        @key
-
-
-frames titlePulse {
+        @keyframes titlePulse {
             0%, 100% { transform: scale(1); }
             50% { transform: scale(1.05); }
         }
         
-        #startButton {
-            padding: 20px 40px;
-            font-size: 1.5rem;
+        .menuButton {
+            padding: 15px 30px;
+            font-size: 1.2rem;
             font-weight: bold;
             background: linear-gradient(135deg, #FFD23F 0%, #FF6B35 100%);
             color: #1A1A2E;
@@ -88,25 +85,190 @@ frames titlePulse {
             cursor: pointer;
             transition: all 0.3s ease;
             box-shadow: 0 8px 0px #1A1A2E;
-            margin: 10px;
+            margin: 8px;
         }
         
-        #startButton:hover {
+        .menuButton:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 0px #1A1A2E;
         }
         
-        #startButton:active {
+        .menuButton:active {
             transform: translateY(2px);
             box-shadow: 0 6px 0px #1A1A2E;
         }
         
         #instructions {
             text-align: center;
-            margin-top: 30px;
-            font-size: 1.2rem;
+            margin-top: 20px;
+            font-size: 1rem;
             color: white;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Level Select */
+        #levelSelect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            display: none;
+            flex-direction: column;
+            z-index: 100;
+            border-radius: 16px;
+        }
+        
+        #levelHeader {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #FFD23F;
+        }
+        
+        #levelTitle {
+            font-size: 2rem;
+            color: #FFD23F;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        #levelGrid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .levelButton {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FFD23F 0%, #FF6B35 100%);
+            border: 3px solid #1A1A2E;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .levelButton:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .levelButton.locked {
+            background: linear-gradient(135deg, #666 0%, #444 100%);
+            cursor: not-allowed;
+        }
+        
+        .levelButton.locked:hover {
+            transform: scale(1);
+        }
+        
+        .levelNumber {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1A1A2E;
+        }
+        
+        .levelStars {
+            display: flex;
+            gap: 2px;
+            margin-top: 5px;
+        }
+        
+        .star {
+            width: 12px;
+            height: 12px;
+            background: #FFD23F;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+        }
+        
+        .star.empty {
+            background: #666;
+        }
+        
+        .lockIcon {
+            font-size: 2rem;
+            color: #1A1A2E;
+        }
+        
+        /* Garage */
+        #garage {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #8B4513 0%, #654321 100%);
+            display: none;
+            flex-direction: column;
+            z-index: 100;
+            border-radius: 16px;
+        }
+        
+        #garageHeader {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #FFD23F;
+        }
+        
+        #garageTitle {
+            font-size: 2rem;
+            color: #FFD23F;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        #vehicleGrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 20px;
+            overflow-y: auto;
+            flex: 1;
+        }
+        
+        .vehicleCard {
+            background: rgba(255, 255, 255, 0.1);
+            border: 3px solid #FFD23F;
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .vehicleCard:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .vehicleCard.selected {
+            background: rgba(255, 210, 63, 0.3);
+            border-color: #FF6B35;
+        }
+        
+        .vehicleName {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #FFD23F;
+            margin-bottom: 5px;
+        }
+        
+        .vehicleStats {
+            font-size: 0.8rem;
+            color: white;
         }
         
         /* Game UI */
@@ -149,6 +311,12 @@ frames titlePulse {
             font-size: 1rem;
         }
         
+        #level {
+            top: 140px;
+            left: 20px;
+            font-size: 1rem;
+        }
+        
         #speedBar {
             bottom: 20px;
             left: 20px;
@@ -185,6 +353,41 @@ frames titlePulse {
             font-weight: bold;
             cursor: pointer;
             pointer-events: auto;
+        }
+        
+        /* Adventure Events */
+        #eventNotification {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            border: 4px solid #1A1A2E;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            z-index: 200;
+            display: none;
+            animation: eventPulse 0.5s ease-in-out;
+        }
+        
+        @keyframes eventPulse {
+            0% { transform: translate(-50%, -50%) scale(0); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+        
+        #eventTitle {
+            font-size: 2rem;
+            color: #FFD23F;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
+            margin-bottom: 10px;
+        }
+        
+        #eventDescription {
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
         
         /* Pause Menu */
@@ -262,6 +465,27 @@ frames titlePulse {
             color: white;
         }
         
+        #starsEarned {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .earnedStar {
+            width: 40px;
+            height: 40px;
+            background: #FFD23F;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: starPop 0.5s ease-in-out;
+        }
+        
+        @keyframes starPop {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        
         /* Mobile Controls */
         #mobileControls {
             position: absolute;
@@ -305,9 +529,17 @@ frames titlePulse {
                 font-size: 2.5rem;
             }
             
-            #startButton {
-                padding: 15px 30px;
-                font-size: 1.2rem;
+            .menuButton {
+                padding: 12px 24px;
+                font-size: 1rem;
+            }
+            
+            #levelGrid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            #vehicleGrid {
+                grid-template-columns: repeat(2, 1fr);
             }
             
             #mobileControls {
@@ -326,7 +558,11 @@ frames titlePulse {
             }
             
             #instructions {
-                font-size: 1rem;
+                font-size: 0.9rem;
+            }
+            
+            #levelGrid {
+                grid-template-columns: repeat(3, 1fr);
             }
             
             .uiElement {
@@ -342,13 +578,41 @@ frames titlePulse {
         <!-- Start Screen -->
         <div id="startScreen">
             <h1 id="gameTitle">🏁 RENEGADE RACING 🏁</h1>
-            <button id="startButton">START GAME</button>
+            <button class="menuButton" id="startButton">START GAME</button>
+            <button class="menuButton" id="levelSelectButton">SELECT LEVEL</button>
+            <button class="menuButton" id="garageButton">GARAGE</button>
             <div id="instructions">
                 <p>🎮 CONTROLS:</p>
                 <p>⬅️ ➡️ or A/D - Steer</p>
                 <p>SPACE - Nitro Boost</p>
                 <p>⬇️ or S - Brake</p>
                 <p>🪙 Collect coins & perform stunts!</p>
+                <p>🌟 Complete levels to unlock new adventures!</p>
+            </div>
+        </div>
+        
+        <!-- Level Select -->
+        <div id="levelSelect">
+            <div id="levelHeader">
+                <h2 id="levelTitle">SELECT LEVEL</h2>
+                <div id="coinsDisplay">Coins: 0</div>
+                <button class="menuButton" id="backFromLevels">BACK</button>
+            </div>
+            <div id="levelGrid">
+                <!-- Level buttons will be generated here -->
+            </div>
+        </div>
+        
+        <!-- Garage -->
+        <div id="garage">
+            <div id="garageHeader">
+                <h2 id="garageTitle">GARAGE</h2>
+                <div id="selectedVehicle">Selected: Fire Blazer</div>
+                <div id="garageCoins">Coins: 0</div>
+                <button class="menuButton" id="backFromGarage">BACK</button>
+            </div>
+            <div id="vehicleGrid">
+                <!-- Vehicle cards will be generated here -->
             </div>
         </div>
         
@@ -357,6 +621,7 @@ frames titlePulse {
             <div id="score">Score: 0</div>
             <div id="coins">Coins: 0</div>
             <div id="distance">Distance: 0m</div>
+            <div id="level">Level: 1</div>
             <div id="speedBar">
                 <div class="progressFill" id="speedFill" style="width: 0%"></div>
             </div>
@@ -364,6 +629,12 @@ frames titlePulse {
                 <div class="progressFill" id="nitroFill" style="width: 100%"></div>
             </div>
             <button id="pauseButton">⏸️</button>
+        </div>
+        
+        <!-- Adventure Event Notification -->
+        <div id="eventNotification">
+            <h2 id="eventTitle">ADVENTURE EVENT!</h2>
+            <p id="eventDescription">Something amazing is happening!</p>
         </div>
         
         <!-- Pause Menu -->
@@ -380,7 +651,13 @@ frames titlePulse {
         <div id="endScreen">
             <div class="endContent" id="endContent">
                 <h2 id="endTitle">VICTORY!</h2>
+                <div id="starsEarned">
+                    <div class="earnedStar"></div>
+                    <div class="earnedStar"></div>
+                    <div class="earnedStar"></div>
+                </div>
                 <div id="finalScore">Final Score: 0</div>
+                <button class="pauseButton" id="nextLevelButton">NEXT LEVEL</button>
                 <button class="pauseButton" id="playAgainButton">PLAY AGAIN</button>
                 <button class="pauseButton" id="mainMenuButton">MAIN MENU</button>
             </div>
@@ -412,16 +689,61 @@ frames titlePulse {
         const gameState = {
             started: false,
             paused: false,
+            currentScreen: 'start',
+            currentLevel: 1,
             score: 0,
             coins: 0,
+            totalCoins: 0,
             distance: 0,
             speed: 0,
             maxSpeed: 10,
             nitro: 100,
             nitroActive: false,
             gameOver: false,
-            victory: false
+            victory: false,
+            stars: 0,
+            unlockedLevels: [1],
+            completedLevels: {},
+            selectedVehicle: 'Fire Blazer',
+            adventureEvent: null,
+            eventTimer: 0
         };
+        
+        // Level data
+        const levels = [
+            { id: 1, name: "Mountain Madness", difficulty: "Easy", unlocked: true, stars: 0, requiredCoins: 0 },
+            { id: 2, name: "Desert Dash", difficulty: "Medium", unlocked: false, stars: 0, requiredCoins: 50 },
+            { id: 3, name: "Forest Fury", difficulty: "Medium", unlocked: false, stars: 0, requiredCoins: 100 },
+            { id: 4, name: "Snow Storm", difficulty: "Hard", unlocked: false, stars: 0, requiredCoins: 200 },
+            { id: 5, name: "City Rush", difficulty: "Hard", unlocked: false, stars: 0, requiredCoins: 300 },
+            { id: 6, name: "Volcano Escape", difficulty: "Extreme", unlocked: false, stars: 0, requiredCoins: 500 },
+            { id: 7, name: "Ice Cave", difficulty: "Extreme", unlocked: false, stars: 0, requiredCoins: 600 },
+            { id: 8, name: "Jungle Adventure", difficulty: "Extreme", unlocked: false, stars: 0, requiredCoins: 750 },
+            { id: 9, name: "Sky Islands", difficulty: "Insane", unlocked: false, stars: 0, requiredCoins: 1000 },
+            { id: 10, name: "Cosmic Speedway", difficulty: "Insane", unlocked: false, stars: 0, requiredCoins: 1500 }
+        ];
+        
+        // Vehicle data
+        const vehicles = [
+            { name: "Fire Blazer", speed: 8, acceleration: 1.2, nitro: 1.5, unlocked: true, price: 0 },
+            { name: "Police Pursuit", speed: 7, acceleration: 1.3, nitro: 1.3, unlocked: false, price: 100 },
+            { name: "Dragon Fury", speed: 6, acceleration: 1.0, nitro: 2.0, unlocked: false, price: 200 },
+            { name: "Tech Racer", speed: 9, acceleration: 1.4, nitro: 1.4, unlocked: false, price: 300 },
+            { name: "Neon Speeder", speed: 10, acceleration: 1.5, nitro: 1.6, unlocked: false, price: 500 },
+            { name: "Thunder Truck", speed: 5, acceleration: 0.8, nitro: 2.5, unlocked: false, price: 400 },
+            { name: "Ice Breaker", speed: 7, acceleration: 1.1, nitro: 1.8, unlocked: false, price: 350 },
+            { name: "Toxic Tanker", speed: 4, acceleration: 0.6, nitro: 3.0, unlocked: false, price: 600 },
+            { name: "Solar Racer", speed: 11, acceleration: 1.6, nitro: 1.2, unlocked: false, price: 800 },
+            { name: "Shadow Bike", speed: 12, acceleration: 1.8, nitro: 1.0, unlocked: false, price: 1000 }
+        ];
+        
+        // Adventure events
+        const adventureEvents = [
+            { type: "coin_rain", title: "COIN RAIN!", description: "Extra coins are falling from the sky!" },
+            { type: "nitro_storm", title: "NITRO STORM!", description: "Unlimited nitro power!" },
+            { type: "shield_blessing", title: "SHIELD BLESSING!", description: "Protected from crashes!" },
+            { type: "speed_demon", title: "SPEED DEMON!", description: "Double speed activated!" }
+        ];
         
         // Player vehicle
         const player = {
@@ -442,6 +764,7 @@ frames titlePulse {
         const obstacles = [];
         const particles = [];
         const powerups = [];
+        const secretAreas = [];
         
         // Track generation
         const track = {
@@ -460,60 +783,285 @@ frames titlePulse {
         };
         
         // UI Elements
-        const startScreen = document.getElementById('startScreen');
-        const gameUI = document.getElementById('gameUI');
-        const pauseMenu = document.getElementById('pauseMenu');
-        const endScreen = document.getElementById('endScreen');
-        const mobileControlsDiv = document.getElementById('mobileControls');
+        const screens = {
+            start: document.getElementById('startScreen'),
+            levelSelect: document.getElementById('levelSelect'),
+            garage: document.getElementById('garage'),
+            game: document.getElementById('gameUI'),
+            pause: document.getElementById('pauseMenu'),
+            end: document.getElementById('endScreen')
+        };
         
-        // Show mobile controls on touch devices
-        if ('ontouchstart' in window) {
-            mobileControlsDiv.style.display = 'flex';
+        // Initialize game
+        function init() {
+            setupEventListeners();
+            generateLevelButtons();
+            generateVehicleCards();
+            loadGameData();
         }
         
-        // Event listeners
-        document.getElementById('startButton').addEventListener('click', startGame);
-        document.getElementById('pauseButton').addEventListener('click', togglePause);
-        document.getElementById('resumeButton').addEventListener('click', resumeGame);
-        document.getElementById('restartButton').addEventListener('click', restartGame);
-        document.getElementById('menuButton').addEventListener('click', mainMenu);
-        document.getElementById('playAgainButton').addEventListener('click', restartGame);
-        document.getElementById('mainMenuButton').addEventListener('click', mainMenu);
+        function setupEventListeners() {
+            // Start screen buttons
+            document.getElementById('startButton').addEventListener('click', () => startGame(1));
+            document.getElementById('levelSelectButton').addEventListener('click', showLevelSelect);
+            document.getElementById('garageButton').addEventListener('click', showGarage);
+            
+            // Level select
+            document.getElementById('backFromLevels').addEventListener('click', showStartScreen);
+            
+            // Garage
+            document.getElementById('backFromGarage').addEventListener('click', showStartScreen);
+            
+            // Game controls
+            document.getElementById('pauseButton').addEventListener('click', togglePause);
+            document.getElementById('resumeButton').addEventListener('click', resumeGame);
+            document.getElementById('restartButton').addEventListener('click', restartGame);
+            document.getElementById('menuButton').addEventListener('click', showStartScreen);
+            document.getElementById('playAgainButton').addEventListener('click', () => startGame(gameState.currentLevel));
+            document.getElementById('nextLevelButton').addEventListener('click', nextLevel);
+            document.getElementById('mainMenuButton').addEventListener('click', showStartScreen);
+            
+            // Mobile controls
+            setupMobileControls();
+            
+            // Keyboard controls
+            window.addEventListener('keydown', (e) => {
+                keys[e.key.toLowerCase()] = true;
+                if (e.key === ' ') e.preventDefault();
+            });
+            
+            window.addEventListener('keyup', (e) => {
+                keys[e.key.toLowerCase()] = false;
+            });
+        }
         
-        // Mobile controls
-        document.getElementById('leftButton').addEventListener('touchstart', () => mobileControls.left = true);
-        document.getElementById('leftButton').addEventListener('touchend', () => mobileControls.left = false);
-        document.getElementById('rightButton').addEventListener('touchstart', () => mobileControls.right = true);
-        document.getElementById('rightButton').addEventListener('touchend', () => mobileControls.right = false);
-        document.getElementById('nitroButton').addEventListener('touchstart', () => mobileControls.nitro = true);
-        document.getElementById('nitroButton').addEventListener('touchend', () => mobileControls.nitro = false);
-        document.getElementById('brakeButton').addEventListener('touchstart', () => mobileControls.brake = true);
-        document.getElementById('brakeButton').addEventListener('touchend', () => mobileControls.brake = false);
+        function setupMobileControls() {
+            if ('ontouchstart' in window) {
+                document.getElementById('mobileControls').style.display = 'flex';
+                
+                document.getElementById('leftButton').addEventListener('touchstart', () => mobileControls.left = true);
+                document.getElementById('leftButton').addEventListener('touchend', () => mobileControls.left = false);
+                document.getElementById('rightButton').addEventListener('touchstart', () => mobileControls.right = true);
+                document.getElementById('rightButton').addEventListener('touchend', () => mobileControls.right = false);
+                document.getElementById('nitroButton').addEventListener('touchstart', () => mobileControls.nitro = true);
+                document.getElementById('nitroButton').addEventListener('touchend', () => mobileControls.nitro = false);
+                document.getElementById('brakeButton').addEventListener('touchstart', () => mobileControls.brake = true);
+                document.getElementById('brakeButton').addEventListener('touchend', () => mobileControls.brake = false);
+            }
+        }
         
-        // Keyboard controls
-        window.addEventListener('keydown', (e) => {
-            keys[e.key.toLowerCase()] = true;
-            if (e.key === ' ') e.preventDefault();
-        });
+        function generateLevelButtons() {
+            const levelGrid = document.getElementById('levelGrid');
+            levelGrid.innerHTML = '';
+            
+            levels.forEach(level => {
+                const button = document.createElement('div');
+                button.className = 'levelButton';
+                
+                if (!level.unlocked) {
+                    button.classList.add('locked');
+                    button.innerHTML = `<div class="lockIcon">🔒</div>`;
+                    button.addEventListener('click', () => tryUnlockLevel(level));
+                } else {
+                    button.innerHTML = `
+                        <div class="levelNumber">${level.id}</div>
+                        <div class="levelStars">
+                            ${generateStars(level.stars)}
+                        </div>
+                    `;
+                    button.addEventListener('click', () => startGame(level.id));
+                }
+                
+                levelGrid.appendChild(button);
+            });
+        }
         
-        window.addEventListener('keyup', (e) => {
-            keys[e.key.toLowerCase()] = false;
-        });
+        function generateStars(count) {
+            let stars = '';
+            for (let i = 0; i < 3; i++) {
+                stars += `<div class="star ${i < count ? '' : 'empty'}"></div>`;
+            }
+            return stars;
+        }
         
-        function startGame() {
-            gameState.started = true;
+        function generateVehicleCards() {
+            const vehicleGrid = document.getElementById('vehicleGrid');
+            vehicleGrid.innerHTML = '';
+            
+            vehicles.forEach(vehicle => {
+                const card = document.createElement('div');
+                card.className = 'vehicleCard';
+                if (vehicle.name === gameState.selectedVehicle) {
+                    card.classList.add('selected');
+                }
+                
+                card.innerHTML = `
+                    <div class="vehicleName">${vehicle.name}</div>
+                    <div class="vehicleStats">
+                        Speed: ${vehicle.speed} | Accel: ${vehicle.acceleration}<br>
+                        Nitro: ${vehicle.nitro}
+                        ${vehicle.unlocked ? '' : `<br>Price: ${vehicle.price} coins`}
+                    </div>
+                `;
+                
+                card.addEventListener('click', () => selectVehicle(vehicle));
+                vehicleGrid.appendChild(card);
+            });
+        }
+        
+        function tryUnlockLevel(level) {
+            if (gameState.totalCoins >= level.requiredCoins) {
+                if (confirm(`Unlock ${level.name} for ${level.requiredCoins} coins?`)) {
+                    gameState.totalCoins -= level.requiredCoins;
+                    level.unlocked = true;
+                    updateUI();
+                    generateLevelButtons();
+                    saveGameData();
+                }
+            } else {
+                alert(`Need ${level.requiredCoins} coins to unlock! You have ${gameState.totalCoins}.`);
+            }
+        }
+        
+        function selectVehicle(vehicle) {
+            if (!vehicle.unlocked) {
+                if (gameState.totalCoins >= vehicle.price) {
+                    if (confirm(`Buy ${vehicle.name} for ${vehicle.price} coins?`)) {
+                        gameState.totalCoins -= vehicle.price;
+                        vehicle.unlocked = true;
+                        gameState.selectedVehicle = vehicle.name;
+                        updateUI();
+                        generateVehicleCards();
+                        saveGameData();
+                    }
+                } else {
+                    alert(`Need ${vehicle.price} coins to buy! You have ${gameState.totalCoins}.`);
+                }
+            } else {
+                gameState.selectedVehicle = vehicle.name;
+                updateUI();
+                generateVehicleCards();
+            }
+        }
+        
+        function showStartScreen() {
+            hideAllScreens();
+            screens.start.style.display = 'flex';
+            gameState.currentScreen = 'start';
+        }
+        
+        function showLevelSelect() {
+            hideAllScreens();
+            screens.levelSelect.style.display = 'flex';
+            gameState.currentScreen = 'levelSelect';
+            updateUI();
+        }
+        
+        function showGarage() {
+            hideAllScreens();
+            screens.garage.style.display = 'flex';
+            gameState.currentScreen = 'garage';
+            updateUI();
+        }
+        
+        function hideAllScreens() {
+            Object.values(screens).forEach(screen => {
+                screen.style.display = 'none';
+            });
+        }
+        
+        function startGame(levelId) {
+            gameState.currentLevel = levelId;
             gameState.score = 0;
             gameState.coins = 0;
             gameState.distance = 0;
             gameState.nitro = 100;
             gameState.gameOver = false;
             gameState.victory = false;
+            gameState.adventureEvent = null;
+            gameState.eventTimer = 0;
             
-            startScreen.style.display = 'none';
-            gameUI.style.display = 'block';
+            hideAllScreens();
+            screens.game.style.display = 'block';
+            gameState.currentScreen = 'game';
             
             initializeGame();
             gameLoop();
+            
+            // Start random adventure events
+            scheduleRandomEvent();
+        }
+        
+        function scheduleRandomEvent() {
+            if (gameState.currentScreen === 'game' && !gameState.gameOver && !gameState.victory) {
+                const delay = Math.random() * 20000 + 10000; // 10-30 seconds
+                setTimeout(() => {
+                    if (gameState.currentScreen === 'game' && !gameState.gameOver && !gameState.victory) {
+                        triggerAdventureEvent();
+                        scheduleRandomEvent();
+                    }
+                }, delay);
+            }
+        }
+        
+        function triggerAdventureEvent() {
+            const event = adventureEvents[Math.floor(Math.random() * adventureEvents.length)];
+            gameState.adventureEvent = event;
+            gameState.eventTimer = 15; // 15 seconds duration
+            
+            // Show event notification
+            const notification = document.getElementById('eventNotification');
+            document.getElementById('eventTitle').textContent = event.title;
+            document.getElementById('eventDescription').textContent = event.description;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+            
+            // Apply event effects
+            applyEventEffects(event);
+        }
+        
+        function applyEventEffects(event) {
+            switch(event.type) {
+                case 'coin_rain':
+                    spawnExtraCoins();
+                    break;
+                case 'nitro_storm':
+                    gameState.nitro = 100;
+                    break;
+                case 'shield_blessing':
+                    player.shielded = true;
+                    break;
+                case 'speed_demon':
+                    gameState.maxSpeed *= 2;
+                    break;
+            }
+        }
+        
+        function removeEventEffects(event) {
+            switch(event.type) {
+                case 'shield_blessing':
+                    player.shielded = false;
+                    break;
+                case 'speed_demon':
+                    gameState.maxSpeed /= 2;
+                    break;
+            }
+        }
+        
+        function spawnExtraCoins() {
+            for (let i = 0; i < 10; i++) {
+                coins.push({
+                    x: Math.random() * 2000 + 500,
+                    y: Math.random() * 200 + 100,
+                    radius: 15,
+                    collected: false,
+                    rotation: 0,
+                    special: true
+                });
+            }
         }
         
         function initializeGame() {
@@ -525,51 +1073,80 @@ frames titlePulse {
             player.rotation = 0;
             player.grounded = false;
             player.trail = [];
+            player.shielded = false;
+            
+            // Apply vehicle stats
+            const vehicle = vehicles.find(v => v.name === gameState.selectedVehicle);
+            if (vehicle) {
+                gameState.maxSpeed = vehicle.speed;
+                player.color = getVehicleColor(vehicle.name);
+            }
             
             // Generate track
             generateTrack();
             
-            // Spawn coins
+            // Spawn objects
             spawnCoins();
-            
-            // Spawn obstacles
             spawnObstacles();
-            
-            // Spawn powerups
             spawnPowerups();
+            spawnSecretAreas();
+        }
+        
+        function getVehicleColor(vehicleName) {
+            const colors = {
+                'Fire Blazer': '#FF6B35',
+                'Police Pursuit': '#1E40AF',
+                'Dragon Fury': '#8B5CF6',
+                'Tech Racer': '#10B981',
+                'Neon Speeder': '#EC4899',
+                'Thunder Truck': '#F59E0B',
+                'Ice Breaker': '#06B6D4',
+                'Toxic Tanker': '#84CC16',
+                'Solar Racer': '#FCD34D',
+                'Shadow Bike': '#1F2937'
+            };
+            return colors[vehicleName] || '#FF6B35';
         }
         
         function generateTrack() {
             track.segments = [];
             track.groundY = canvas.height - 100;
             
-            // Generate varied terrain
+            // Generate varied terrain based on level
+            const level = levels.find(l => l.id === gameState.currentLevel);
+            const complexity = Math.min(level.id * 0.2, 1.0);
+            
             for (let x = 0; x < 5000; x += 50) {
-                const height = track.groundY + Math.sin(x * 0.01) * 50 + Math.sin(x * 0.02) * 30;
+                const height = track.groundY + 
+                    Math.sin(x * 0.01) * 50 * (1 + complexity) + 
+                    Math.sin(x * 0.02) * 30 * (1 + complexity);
                 track.segments.push({
                     x: x,
                     y: height,
-                    type: Math.random() > 0.8 ? 'ramp' : 'ground'
+                    type: Math.random() > (0.9 - complexity * 0.1) ? 'ramp' : 'ground'
                 });
             }
         }
         
         function spawnCoins() {
             coins.length = 0;
-            for (let i = 0; i < 100; i++) {
+            const coinCount = 50 + gameState.currentLevel * 10;
+            for (let i = 0; i < coinCount; i++) {
                 coins.push({
                     x: Math.random() * 4000 + 500,
                     y: Math.random() * 200 + 100,
                     radius: 15,
                     collected: false,
-                    rotation: 0
+                    rotation: 0,
+                    special: false
                 });
             }
         }
         
         function spawnObstacles() {
             obstacles.length = 0;
-            for (let i = 0; i < 50; i++) {
+            const obstacleCount = 20 + gameState.currentLevel * 5;
+            for (let i = 0; i < obstacleCount; i++) {
                 obstacles.push({
                     x: Math.random() * 4000 + 500,
                     y: Math.random() * 200 + 100,
@@ -583,8 +1160,9 @@ frames titlePulse {
         
         function spawnPowerups() {
             powerups.length = 0;
+            const powerupCount = 10 + gameState.currentLevel * 2;
             const types = ['nitro', 'shield', 'magnet', 'double', 'jump'];
-            for (let i = 0; i < 20; i++) {
+            for (let i = 0; i < powerupCount; i++) {
                 powerups.push({
                     x: Math.random() * 4000 + 500,
                     y: Math.random() * 200 + 100,
@@ -596,8 +1174,30 @@ frames titlePulse {
             }
         }
         
+        function spawnSecretAreas() {
+            secretAreas.length = 0;
+            for (let i = 0; i < 3; i++) {
+                secretAreas.push({
+                    x: Math.random() * 4000 + 500,
+                    y: Math.random() * 150 + 50,
+                    width: 200,
+                    height: 150,
+                    discovered: false
+                });
+            }
+        }
+        
         function update(deltaTime) {
             if (gameState.paused || gameState.gameOver) return;
+            
+            // Update adventure event timer
+            if (gameState.adventureEvent && gameState.eventTimer > 0) {
+                gameState.eventTimer -= deltaTime;
+                if (gameState.eventTimer <= 0) {
+                    removeEventEffects(gameState.adventureEvent);
+                    gameState.adventureEvent = null;
+                }
+            }
             
             // Handle input
             handleInput();
@@ -622,7 +1222,6 @@ frames titlePulse {
         }
         
         function handleInput() {
-            // Keyboard input
             const leftPressed = keys['arrowleft'] || keys['a'] || mobileControls.left;
             const rightPressed = keys['arrowright'] || keys['d'] || mobileControls.right;
             const nitroPressed = keys[' '] || mobileControls.nitro;
@@ -713,7 +1312,6 @@ frames titlePulse {
         }
         
         function getGroundHeight(x) {
-            // Find ground height at position x
             for (let i = 0; i < track.segments.length - 1; i++) {
                 if (x >= track.segments[i].x && x < track.segments[i + 1].x) {
                     return track.segments[i].y;
@@ -723,7 +1321,6 @@ frames titlePulse {
         }
         
         function updateCamera() {
-            // Follow player
             track.cameraX = player.x - canvas.width / 2;
         }
         
@@ -735,7 +1332,8 @@ frames titlePulse {
                     if (dist < coin.radius + 20) {
                         coin.collected = true;
                         gameState.coins++;
-                        gameState.score += 10;
+                        const coinValue = coin.special ? 20 : 10;
+                        gameState.score += coinValue;
                         createCollectParticles(coin.x, coin.y, '#FFD23F');
                     }
                 }
@@ -745,11 +1343,15 @@ frames titlePulse {
             obstacles.forEach(obstacle => {
                 if (Math.abs(player.x - obstacle.x) < obstacle.width &&
                     Math.abs(player.y - obstacle.y) < obstacle.height) {
-                    // Crash!
-                    player.velocityX *= -0.5;
-                    player.velocityY = -10;
-                    gameState.score = Math.max(0, gameState.score - 50);
-                    createExplosionParticles(player.x, player.y);
+                    if (!player.shielded) {
+                        player.velocityX *= -0.5;
+                        player.velocityY = -10;
+                        gameState.score = Math.max(0, gameState.score - 50);
+                        createExplosionParticles(player.x, player.y);
+                    } else {
+                        // Shield protects
+                        createShieldParticles(player.x, player.y);
+                    }
                 }
             });
             
@@ -764,6 +1366,18 @@ frames titlePulse {
                     }
                 }
             });
+            
+            // Check secret area collisions
+            secretAreas.forEach(area => {
+                if (!area.discovered &&
+                    Math.abs(player.x - area.x) < area.width / 2 &&
+                    Math.abs(player.y - area.y) < area.height / 2) {
+                    area.discovered = true;
+                    gameState.score += 100;
+                    gameState.coins += 10;
+                    createDiscoveryParticles(area.x, area.y);
+                }
+            });
         }
         
         function applyPowerup(type) {
@@ -772,7 +1386,8 @@ frames titlePulse {
                     gameState.nitro = 100;
                     break;
                 case 'shield':
-                    // Shield effect
+                    player.shielded = true;
+                    setTimeout(() => player.shielded = false, 5000);
                     break;
                 case 'magnet':
                     // Magnet effect
@@ -816,6 +1431,35 @@ frames titlePulse {
             }
         }
         
+        function createShieldParticles(x, y) {
+            for (let i = 0; i < 10; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.random() * 4 - 2,
+                    vy: Math.random() * 4 - 2,
+                    life: 1.0,
+                    color: '#00BFFF',
+                    size: Math.random() * 8 + 3
+                });
+            }
+        }
+        
+        function createDiscoveryParticles(x, y) {
+            for (let i = 0; i < 15; i++) {
+                const angle = (Math.PI * 2 * i) / 15;
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: Math.cos(angle) * 5,
+                    vy: Math.sin(angle) * 5,
+                    life: 1.0,
+                    color: '#FFD700',
+                    size: Math.random() * 10 + 5
+                });
+            }
+        }
+        
         function createCollectParticles(x, y, color) {
             for (let i = 0; i < 10; i++) {
                 particles.push({
@@ -838,7 +1482,6 @@ frames titlePulse {
                 p.life -= 0.02;
             });
             
-            // Remove dead particles
             for (let i = particles.length - 1; i >= 0; i--) {
                 if (particles[i].life <= 0) {
                     particles.splice(i, 1);
@@ -847,23 +1490,50 @@ frames titlePulse {
         }
         
         function updateUI() {
-            document.getElementById('score').textContent = `Score: ${Math.floor(gameState.score)}`;
-            document.getElementById('coins').textContent = `Coins: ${gameState.coins}`;
-            document.getElementById('distance').textContent = `Distance: ${Math.floor(gameState.distance)}m`;
-            
-            const speedPercent = (Math.abs(player.velocityX) / gameState.maxSpeed) * 100;
-            document.getElementById('speedFill').style.width = `${speedPercent}%`;
-            
-            document.getElementById('nitroFill').style.width = `${gameState.nitro}%`;
+            if (gameState.currentScreen === 'game') {
+                document.getElementById('score').textContent = `Score: ${Math.floor(gameState.score)}`;
+                document.getElementById('coins').textContent = `Coins: ${gameState.coins}`;
+                document.getElementById('distance').textContent = `Distance: ${Math.floor(gameState.distance)}m`;
+                document.getElementById('level').textContent = `Level: ${gameState.currentLevel}`;
+                
+                const speedPercent = (Math.abs(player.velocityX) / gameState.maxSpeed) * 100;
+                document.getElementById('speedFill').style.width = `${speedPercent}%`;
+                
+                document.getElementById('nitroFill').style.width = `${gameState.nitro}%`;
+            } else if (gameState.currentScreen === 'levelSelect') {
+                document.getElementById('coinsDisplay').textContent = `Coins: ${gameState.totalCoins}`;
+            } else if (gameState.currentScreen === 'garage') {
+                document.getElementById('garageCoins').textContent = `Coins: ${gameState.totalCoins}`;
+                document.getElementById('selectedVehicle').textContent = `Selected: ${gameState.selectedVehicle}`;
+            }
         }
         
         function checkGameEnd() {
+            const targetDistance = 1500 + gameState.currentLevel * 200;
+            
             // Victory condition
-            if (gameState.distance > 2000) {
+            if (gameState.distance > targetDistance) {
                 gameState.victory = true;
-
-
+                gameState.totalCoins += gameState.coins;
+                
+                // Calculate stars
+                const stars = calculateStars();
+                gameState.stars = stars;
+                
+                // Update level completion
+                const level = levels.find(l => l.id === gameState.currentLevel);
+                if (level) {
+                    level.stars = Math.max(level.stars, stars);
+                    level.unlocked = true;
+                    
+                    // Unlock next level
+                    if (gameState.currentLevel < levels.length) {
+                        levels[gameState.currentLevel].unlocked = true;
+                    }
+                }
+                
                 showEndScreen(true);
+                saveGameData();
             }
             
             // Defeat condition
@@ -873,11 +1543,28 @@ frames titlePulse {
             }
         }
         
+        function calculateStars() {
+            let stars = 1; // Base star for completion
+            
+            // Star 2: Good score
+            if (gameState.score > 1000 + gameState.currentLevel * 200) {
+                stars++;
+            }
+            
+            // Star 3: Excellent performance
+            if (gameState.score > 2000 + gameState.currentLevel * 300 && gameState.coins > 20 + gameState.currentLevel * 5) {
+                stars++;
+            }
+            
+            return stars;
+        }
+        
         function showEndScreen(victory) {
             const endScreen = document.getElementById('endScreen');
             const endContent = document.getElementById('endContent');
             const endTitle = document.getElementById('endTitle');
             const finalScore = document.getElementById('finalScore');
+            const nextLevelButton = document.getElementById('nextLevelButton');
             
             endScreen.style.display = 'flex';
             
@@ -885,37 +1572,53 @@ frames titlePulse {
                 endTitle.textContent = '🏆 VICTORY! 🏆';
                 endContent.className = 'endContent';
                 gameState.score += 500; // Victory bonus
+                
+                // Show earned stars
+                const starsContainer = document.getElementById('starsEarned');
+                starsContainer.innerHTML = '';
+                for (let i = 0; i < gameState.stars; i++) {
+                    setTimeout(() => {
+                        const star = document.createElement('div');
+                        star.className = 'earnedStar';
+                        starsContainer.appendChild(star);
+                    }, i * 200);
+                }
+                
+                // Show/hide next level button
+                if (gameState.currentLevel < levels.length) {
+                    nextLevelButton.style.display = 'block';
+                } else {
+                    nextLevelButton.style.display = 'none';
+                }
             } else {
                 endTitle.textContent = '💥 CRASHED! 💥';
                 endContent.className = 'endContent defeat';
+                nextLevelButton.style.display = 'none';
             }
             
             finalScore.textContent = `Final Score: ${Math.floor(gameState.score)}`;
         }
         
+        function nextLevel() {
+            if (gameState.currentLevel < levels.length) {
+                startGame(gameState.currentLevel + 1);
+            }
+        }
+        
         function togglePause() {
             gameState.paused = !gameState.paused;
-            pauseMenu.style.display = gameState.paused ? 'flex' : 'none';
+            screens.pause.style.display = gameState.paused ? 'flex' : 'none';
         }
         
         function resumeGame() {
             gameState.paused = false;
-            pauseMenu.style.display = 'none';
+            screens.pause.style.display = 'none';
         }
         
         function restartGame() {
-            endScreen.style.display = 'none';
-            pauseMenu.style.display = 'none';
-            startGame();
-        }
-        
-        function mainMenu() {
-            gameState.started = false;
-            gameState.paused = false;
-            startScreen.style.display = 'flex';
-            gameUI.style.display = 'none';
-            pauseMenu.style.display = 'none';
-            endScreen.style.display = 'none';
+            screens.end.style.display = 'none';
+            screens.pause.style.display = 'none';
+            startGame(gameState.currentLevel);
         }
         
         function render() {
@@ -923,7 +1626,7 @@ frames titlePulse {
             ctx.fillStyle = '#87CEEB';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
             
-            if (!gameState.started) return;
+            if (gameState.currentScreen !== 'game') return;
             
             // Save context
             ctx.save();
@@ -936,6 +1639,9 @@ frames titlePulse {
             
             // Draw track
             drawTrack();
+            
+            // Draw secret areas
+            drawSecretAreas();
             
             // Draw coins
             drawCoins();
@@ -961,6 +1667,10 @@ frames titlePulse {
             // Draw screen effects
             if (gameState.nitroActive) {
                 drawNitroEffect();
+            }
+            
+            if (player.shielded) {
+                drawShieldEffect();
             }
         }
         
@@ -1025,6 +1735,21 @@ frames titlePulse {
             ctx.setLineDash([]);
         }
         
+        function drawSecretAreas() {
+            secretAreas.forEach(area => {
+                if (!area.discovered) {
+                    ctx.fillStyle = 'rgba(255, 215, 0, 0.1)';
+                    ctx.fillRect(area.x - area.width/2, area.y - area.height/2, area.width, area.height);
+                    
+                    ctx.strokeStyle = 'rgba(255, 215, 0, 0.3)';
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([5, 5]);
+                    ctx.strokeRect(area.x - area.width/2, area.y - area.height/2, area.width, area.height);
+                    ctx.setLineDash([]);
+                }
+            });
+        }
+        
         function drawCoins() {
             coins.forEach(coin => {
                 if (!coin.collected) {
@@ -1034,13 +1759,13 @@ frames titlePulse {
                     
                     // Coin glow
                     const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, coin.radius * 2);
-                    gradient.addColorStop(0, 'rgba(255, 210, 63, 0.8)');
+                    gradient.addColorStop(0, coin.special ? 'rgba(255, 215, 0, 0.9)' : 'rgba(255, 210, 63, 0.8)');
                     gradient.addColorStop(1, 'rgba(255, 210, 63, 0)');
                     ctx.fillStyle = gradient;
                     ctx.fillRect(-coin.radius * 2, -coin.radius * 2, coin.radius * 4, coin.radius * 4);
                     
                     // Coin body
-                    ctx.fillStyle = '#FFD23F';
+                    ctx.fillStyle = coin.special ? '#FFD700' : '#FFD23F';
                     ctx.beginPath();
                     ctx.arc(0, 0, coin.radius, 0, Math.PI * 2);
                     ctx.fill();
@@ -1050,7 +1775,7 @@ frames titlePulse {
                     ctx.font = 'bold 16px Arial';
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
-                    ctx.fillText('$', 0, 0);
+                    ctx.fillText(coin.special ? '★' : '$', 0, 0);
                     
                     ctx.restore();
                     
@@ -1084,16 +1809,13 @@ frames titlePulse {
         }
         
         function drawCrate(x, y, width, height) {
-            // Crate body
             ctx.fillStyle = '#8B4513';
             ctx.fillRect(x - width/2, y - height/2, width, height);
             
-            // Crate details
             ctx.strokeStyle = '#654321';
             ctx.lineWidth = 2;
             ctx.strokeRect(x - width/2, y - height/2, width, height);
             
-            // Wood grain
             ctx.beginPath();
             ctx.moveTo(x - width/2 + 5, y);
             ctx.lineTo(x + width/2 - 5, y);
@@ -1103,13 +1825,11 @@ frames titlePulse {
         }
         
         function drawBarrel(x, y, width, height) {
-            // Barrel body
             ctx.fillStyle = '#4A4A4A';
             ctx.beginPath();
             ctx.ellipse(x, y, width/2, height/2, 0, 0, Math.PI * 2);
             ctx.fill();
             
-            // Barrel bands
             ctx.strokeStyle = '#2A2A2A';
             ctx.lineWidth = 3;
             ctx.beginPath();
@@ -1121,11 +1841,9 @@ frames titlePulse {
         }
         
         function drawSpike(x, y, width, height) {
-            // Spike base
             ctx.fillStyle = '#808080';
             ctx.fillRect(x - width/2, y - height/4, width, height/2);
             
-            // Spike points
             ctx.fillStyle = '#FF0000';
             ctx.beginPath();
             ctx.moveTo(x - width/2, y - height/4);
@@ -1143,7 +1861,6 @@ frames titlePulse {
                     ctx.save();
                     ctx.translate(powerup.x, powerup.y);
                     
-                    // Powerup glow
                     const glowSize = powerup.radius + Math.sin(powerup.pulse) * 5;
                     const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, glowSize);
                     gradient.addColorStop(0, getPowerupColor(powerup.type));
@@ -1151,13 +1868,11 @@ frames titlePulse {
                     ctx.fillStyle = gradient;
                     ctx.fillRect(-glowSize, -glowSize, glowSize * 2, glowSize * 2);
                     
-                    // Powerup icon
                     ctx.fillStyle = getPowerupColor(powerup.type);
                     ctx.beginPath();
                     ctx.arc(0, 0, powerup.radius, 0, Math.PI * 2);
                     ctx.fill();
                     
-                    // Powerup symbol
                     ctx.fillStyle = '#FFFFFF';
                     ctx.font = 'bold 20px Arial';
                     ctx.textAlign = 'center';
@@ -1229,21 +1944,21 @@ frames titlePulse {
             
             // Car body
             const gradient = ctx.createLinearGradient(-player.width/2, 0, player.width/2, 0);
-            gradient.addColorStop(0, '#FF6B35');
-            gradient.addColorStop(0.5, '#FF8C00');
-            gradient.addColorStop(1, '#FF6B35');
+            gradient.addColorStop(0, player.color);
+            gradient.addColorStop(0.5, adjustColor(player.color, 20));
+            gradient.addColorStop(1, player.color);
             ctx.fillStyle = gradient;
             ctx.fillRect(-player.width/2, -player.height/2, player.width, player.height);
             
             // Car details
             ctx.fillStyle = '#1A1A2E';
-            ctx.fillRect(-player.width/2 + 10, -player.height/2 + 5, 15, 10); // Front window
-            ctx.fillRect(-player.width/2 + 35, -player.height/2 + 5, 15, 10); // Rear window
+            ctx.fillRect(-player.width/2 + 10, -player.height/2 + 5, 15, 10);
+            ctx.fillRect(-player.width/2 + 35, -player.height/2 + 5, 15, 10);
             
             // Wheels
             ctx.fillStyle = '#2A2A2A';
-            ctx.fillRect(-player.width/2 + 5, -player.height/2 + 20, 12, 8); // Front wheel
-            ctx.fillRect(-player.width/2 + 43, -player.height/2 + 20, 12, 8); // Rear wheel
+            ctx.fillRect(-player.width/2 + 5, -player.height/2 + 20, 12, 8);
+            ctx.fillRect(-player.width/2 + 43, -player.height/2 + 20, 12, 8);
             
             // Racing stripe
             ctx.fillStyle = '#FFFFFF';
@@ -1252,9 +1967,79 @@ frames titlePulse {
             ctx.restore();
         }
         
+        function drawShieldEffect() {
+            ctx.save();
+            ctx.translate(player.x, player.y);
+            ctx.strokeStyle = 'rgba(0, 191, 255, 0.5)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(0, 0, 40, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.restore();
+        }
+        
         function drawNitroEffect() {
             ctx.fillStyle = 'rgba(255, 100, 0, 0.1)';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+        
+        function adjustColor(color, amount) {
+            const num = parseInt(color.replace('#', ''), 16);
+            const r = Math.min(255, ((num >> 16) & 255) + amount);
+            const g = Math.min(255, ((num >> 8) & 255) + amount);
+            const b = Math.min(255, (num & 255) + amount);
+            return `#${((r << 16) | (g << 8) | b).toString(16).padStart(6, '0')}`;
+        }
+        
+        function saveGameData() {
+            const saveData = {
+                totalCoins: gameState.totalCoins,
+                unlockedLevels: levels.filter(l => l.unlocked).map(l => l.id),
+                completedLevels: levels.filter(l => l.stars > 0).reduce((acc, l) => {
+                    acc[l.id] = { stars: l.stars };
+                    return acc;
+                }, {}),
+                unlockedVehicles: vehicles.filter(v => v.unlocked).map(v => v.name),
+                selectedVehicle: gameState.selectedVehicle
+            };
+            localStorage.setItem('renegadeRacingSave', JSON.stringify(saveData));
+        }
+        
+        function loadGameData() {
+            const saveData = localStorage.getItem('renegadeRacingSave');
+            if (saveData) {
+                const data = JSON.parse(saveData);
+                gameState.totalCoins = data.totalCoins || 0;
+                gameState.selectedVehicle = data.selectedVehicle || 'Fire Blazer';
+                
+                // Restore unlocked levels
+                if (data.unlockedLevels) {
+                    data.unlockedLevels.forEach(levelId => {
+                        const level = levels.find(l => l.id === levelId);
+                        if (level) level.unlocked = true;
+                    });
+                }
+                
+                // Restore completed levels
+                if (data.completedLevels) {
+                    Object.entries(data.completedLevels).forEach(([levelId, completion]) => {
+                        const level = levels.find(l => l.id === parseInt(levelId));
+                        if (level) level.stars = completion.stars;
+                    });
+                }
+                
+                // Restore unlocked vehicles
+                if (data.unlockedVehicles) {
+                    data.unlockedVehicles.forEach(vehicleName => {
+                        const vehicle = vehicles.find(v => v.name === vehicleName);
+                        if (vehicle) vehicle.unlocked = true;
+                    });
+                }
+                
+                updateUI();
+                generateLevelButtons();
+                generateVehicleCards();
+            }
         }
         
         // Game loop
@@ -1269,8 +2054,9 @@ frames titlePulse {
             requestAnimationFrame(gameLoop);
         }
         
-        // Initialize
-        console.log('🏁 Renegade Racing loaded successfully!');
+        // Initialize game
+        init();
+        console.log('🏁 Renegade Racing - Multi-Level Adventure loaded successfully!');
     </script>
 </body>
 </html>
